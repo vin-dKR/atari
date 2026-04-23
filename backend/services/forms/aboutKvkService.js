@@ -243,7 +243,7 @@ class AboutKvkService {
             // Nested objects (these are relations, not data fields)
             'kvk', 'zone', 'state', 'district', 'org', 'organization',
             'sanctionedPost', 'discipline', 'infraMaster', 'staffCategory', 'payLevel',
-            'vehicle', 'equipment'
+            'payScale', 'vehicle', 'equipment'
         ];
         // Allow updating geo/org fields for KVK entity itself
         // Note: universityId should also be updatable
@@ -348,9 +348,9 @@ class AboutKvkService {
             'kvk-infrastructure': ['kvkId', 'infraMasterId', 'notYetStarted', 'completedPlinthLevel', 'completedLintelLevel', 'completedRoofLevel', 'totallyCompleted', 'plinthAreaSqM', 'underUse', 'sourceOfFunding'],
             'kvk-vehicles': ['kvkId', 'vehicleName', 'registrationNo', 'yearOfPurchase', 'totalCost'],
             'kvk-vehicle-details': ['kvkId', 'reportingYear', 'vehicleId', 'totalRun', 'vehicleStatusId'],
-            'kvk-equipments': ['kvkId', 'equipmentName', 'yearOfPurchase', 'totalCost', 'sourceOfFunding'],
+            'kvk-equipments': ['kvkId', 'equipmentTypeId', 'equipmentMasterId', 'yearOfPurchase', 'totalCost'],
             'kvk-equipment-details': ['kvkId', 'reportingYear', 'equipmentId', 'equipmentStatusId'],
-            'kvk-farm-implements': ['kvkId', 'implementName', 'yearOfPurchase', 'totalCost', 'presentStatus', 'sourceOfFund'],
+            'kvk-land-details': ['kvkId', 'item', 'areaHa'],
         };
 
         const required = requiredFields[entityName] || [];

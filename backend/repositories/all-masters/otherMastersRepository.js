@@ -62,6 +62,19 @@ const ENTITY_CONFIG = {
             },
         },
     },
+    'pay-scale': {
+        model: 'payScaleMaster',
+        idField: 'payScaleId',
+        nameField: 'scaleName',
+        allowDeleteWithDependents: true, // onDelete: SetNull configured
+        includes: {
+            _count: {
+                select: {
+                    staff: true,
+                },
+            },
+        },
+    },
     'discipline': {
         model: 'discipline',
         idField: 'disciplineId',
@@ -71,6 +84,50 @@ const ENTITY_CONFIG = {
             _count: {
                 select: {
                     staff: true,
+                },
+            },
+        },
+    },
+    'asset-funding-source': {
+        model: 'assetFundingSourceMaster',
+        idField: 'assetFundingSourceId',
+        nameField: 'name',
+        allowDeleteWithDependents: true, // onDelete: SetNull configured
+        includes: {
+            _count: {
+                select: {
+                    equipments: true,
+                    equipmentDetails: true,
+                    vehicleDetails: true,
+                },
+            },
+        },
+    },
+    'equipment-type': {
+        model: 'equipmentTypeMaster',
+        idField: 'equipmentTypeId',
+        nameField: 'name',
+        allowDeleteWithDependents: true, // onDelete: SetNull on equipments; Cascade on child equipmentMasters
+        includes: {
+            _count: {
+                select: {
+                    equipments: true,
+                    equipmentMasters: true,
+                },
+            },
+        },
+    },
+    'equipment-master': {
+        model: 'equipmentMaster',
+        idField: 'equipmentMasterId',
+        nameField: 'name',
+        parentField: 'equipmentTypeId',
+        allowDeleteWithDependents: true, // onDelete: SetNull on equipments
+        includes: {
+            equipmentType: { select: { equipmentTypeId: true, name: true } },
+            _count: {
+                select: {
+                    equipments: true,
                 },
             },
         },

@@ -19,6 +19,8 @@ export const FIELD_NAMES = {
     // Common Fields
     ID: 'id',
     NAME: 'name',
+    EQUIPMENT_TYPE_NAME: 'equipmentTypeName',
+    COMPANY_BRAND_MODEL: 'companyBrandModel',
     DATE: 'date',
     REMARK: 'remark',
     REMARKS: 'remarks',
@@ -73,6 +75,7 @@ export const FIELD_NAMES = {
 
     // Other Master Fields
     LEVEL_NAME: 'levelName',
+    SCALE_NAME: 'scaleName',
     DISCIPLINE_NAME: 'disciplineName',
     POST_NAME: 'postName',
     YEAR_NAME: 'yearName',
@@ -175,6 +178,7 @@ export const FIELD_NAMES = {
     AREA_IN_ACRE: 'areaInAcre',
     AREA_PRACTICING: 'areaPracticing',
     PLINTH_AREA_SQ_M: 'plinthAreaSqM',
+    LAND_ITEM: 'item',
 
     // Yield Fields
     YIELD: 'yield',
@@ -689,6 +693,10 @@ export const FIELD_GROUPS = {
     // All Masters - Other Masters
     STAFF_CATEGORY_MASTER: [FIELD_NAMES.CATEGORY_NAME] as const,
     PAY_LEVEL_MASTER: [FIELD_NAMES.LEVEL_NAME] as const,
+    PAY_SCALE_MASTER: [FIELD_NAMES.SCALE_NAME] as const,
+    ASSET_FUNDING_SOURCE_MASTER: [FIELD_NAMES.NAME] as const,
+    EQUIPMENT_TYPE_MASTER: [FIELD_NAMES.NAME] as const,
+    EQUIPMENT_MASTER_MASTER: [FIELD_NAMES.NAME, FIELD_NAMES.EQUIPMENT_TYPE_NAME] as const,
     DISCIPLINE_MASTER: [FIELD_NAMES.DISCIPLINE_NAME] as const,
     SANCTIONED_POST_MASTER: [FIELD_NAMES.POST_NAME] as const,
     SEASON_MASTER: [FIELD_NAMES.SEASON_NAME] as const,
@@ -779,6 +787,7 @@ export const FIELD_GROUPS = {
     VIEW_EQUIPMENTS: [
         FIELD_NAMES.KVK_NAME,
         FIELD_NAMES.EQUIPMENT_NAME,
+        FIELD_NAMES.COMPANY_BRAND_MODEL,
         FIELD_NAMES.YEAR_OF_PURCHASE,
         FIELD_NAMES.TOTAL_COST_RS,
         FIELD_NAMES.SOURCE_OF_FUND,
@@ -787,6 +796,7 @@ export const FIELD_GROUPS = {
         FIELD_NAMES.REPORTING_YEAR,
         FIELD_NAMES.KVK_NAME,
         FIELD_NAMES.EQUIPMENT_NAME,
+        FIELD_NAMES.COMPANY_BRAND_MODEL,
         FIELD_NAMES.SOURCE_OF_FUND,
         FIELD_NAMES.PRESENT_STATUS,
     ] as const,
@@ -797,6 +807,11 @@ export const FIELD_GROUPS = {
         FIELD_NAMES.TOTAL_COST_RS,
         FIELD_NAMES.PRESENT_STATUS,
         FIELD_NAMES.SOURCE_OF_FUND,
+    ] as const,
+    LAND_DETAILS: [
+        FIELD_NAMES.KVK_NAME,
+        FIELD_NAMES.LAND_ITEM,
+        FIELD_NAMES.AREA_HA,
     ] as const,
 
     // Projects Routes - CFLD
