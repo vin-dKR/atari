@@ -193,6 +193,7 @@ const ENTITY_CONFIG = {
             _count: {
                 select: {
                     trainings: true,
+                    kvkOfts: true,
                 },
             },
         },
