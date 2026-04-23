@@ -17,24 +17,24 @@ const PORT = process.env.PORT || 5000;
 app.set('trust proxy', 1);
 
 // CORS configuration
-const allowedOrigins = process.env.FRONTEND_URL || ['http://localhost:5173', 'http://localhost:5174'];
+const allowedOrigins = process.env.FRONTEND_URL || ['http://localhost:5173', 'http://localhost:5174', 'https://atari-cuoe.vercel.app'];
 // const allowedOrigins = [
 //   FRONTEND_URL,
 //   process.env.PRODUCTION_FRONTEND_URL, // Add production frontend URL
 // ].filter(Boolean); // Remove undefined values
 
 app.use(cors({
-  origin: (origin, callback) => {
-    // Allow requests with no origin (like mobile apps or curl requests)
-    if (!origin) return callback(null, true);
+    origin: (origin, callback) => {
+        // Allow requests with no origin (like mobile apps or curl requests)
+        if (!origin) return callback(null, true);
 
-    if (allowedOrigins.indexOf(origin) !== -1) {
-      callback(null, true);
-    } else {
-      callback(new Error('Not allowed by CORS'));
-    }
-  },
-  credentials: true, // Allow cookies to be sent
+        if (allowedOrigins.indexOf(origin) !== -1) {
+            callback(null, true);
+        } else {
+            callback(new Error('Not allowed by CORS'));
+        }
+    },
+    credentials: true, // Allow cookies to be sent
 }));
 
 // Middleware
@@ -44,7 +44,7 @@ app.use(express.urlencoded({ limit: '50mb', extended: true }));
 
 // Health check
 app.get('/health', (req, res) => {
-  res.json({ status: 'ok' });
+    res.json({ status: 'ok' });
 });
 
 // API routes
@@ -58,53 +58,53 @@ module.exports = app;
 
 // Only start the server if not in a serverless environment
 if (process.env.VERCEL !== '1' && !process.env.AWS_LAMBDA_FUNCTION_NAME) {
-  const server = app.listen(PORT, () => {
-    console.log(`🚀 Server running on http://localhost:${PORT}`);
-  });
-
-  server.on('error', (error) => {
-    if (error.code === 'EADDRINUSE') {
-      console.error(`❌ Port ${PORT} is already in use. Please stop the other process or use a different port.`);
-      console.error(`   To find and kill the process: lsof -ti:${PORT} | xargs kill -9`);
-    } else {
-      console.error('❌ Failed to start server:', error.message);
-    }
-    process.exit(1);
-  });
-
-  // Graceful shutdown
-  const gracefulShutdown = async (signal) => {
-    console.log(`${signal} signal received: closing HTTP server`);
-    server.close(() => {
-      console.log('HTTP server closed');
+    const server = app.listen(PORT, () => {
+        console.log(`🚀 Server running on http://localhost:${PORT}`);
     });
 
-    try {
-      // Disconnect Prisma (and its underlying pg pool)
-      const prisma = require('./config/prisma.js');
-      if (prisma?.$disconnect) {
-        await prisma.$disconnect();
-        console.log('Prisma disconnected');
-      }
-    } catch (e) {
-      // ignore
-    }
+    server.on('error', (error) => {
+        if (error.code === 'EADDRINUSE') {
+            console.error(`❌ Port ${PORT} is already in use. Please stop the other process or use a different port.`);
+            console.error(`   To find and kill the process: lsof -ti:${PORT} | xargs kill -9`);
+        } else {
+            console.error('❌ Failed to start server:', error.message);
+        }
+        process.exit(1);
+    });
 
-    try {
-      // Close Redis
-      const cacheService = require('./services/cache/redisCacheService.js');
-      if (cacheService?.close) {
-        await cacheService.close();
-        console.log('Redis closed');
-      }
-    } catch (e) {
-      // ignore
-    }
+    // Graceful shutdown
+    const gracefulShutdown = async (signal) => {
+        console.log(`${signal} signal received: closing HTTP server`);
+        server.close(() => {
+            console.log('HTTP server closed');
+        });
 
-    // Force exit after a short delay in case something still holds the event loop
-    setTimeout(() => process.exit(0), 500).unref();
-  };
+        try {
+            // Disconnect Prisma (and its underlying pg pool)
+            const prisma = require('./config/prisma.js');
+            if (prisma?.$disconnect) {
+                await prisma.$disconnect();
+                console.log('Prisma disconnected');
+            }
+        } catch (e) {
+            // ignore
+        }
 
-  process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
-  process.on('SIGINT', () => gracefulShutdown('SIGINT'));
+        try {
+            // Close Redis
+            const cacheService = require('./services/cache/redisCacheService.js');
+            if (cacheService?.close) {
+                await cacheService.close();
+                console.log('Redis closed');
+            }
+        } catch (e) {
+            // ignore
+        }
+
+        // Force exit after a short delay in case something still holds the event loop
+        setTimeout(() => process.exit(0), 500).unref();
+    };
+
+    process.on('SIGTERM', () => gracefulShutdown('SIGTERM'));
+    process.on('SIGINT', () => gracefulShutdown('SIGINT'));
 }
