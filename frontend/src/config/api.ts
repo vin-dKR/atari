@@ -4,15 +4,15 @@
  * When unset, uses /api so Vite dev proxy keeps requests same-origin (cookies work).
  * Set VITE_API_URL in production (e.g. https://api.example.com/api).
  */
-export const API_BASE_URL =
-  (import.meta as any).env?.VITE_API_URL || '/api';
+export const API_BASE_URL = 'https://atari-derver.vercel.app/api'
+
 
 /**
  * Default fetch options
  */
 export const defaultFetchOptions: RequestInit = {
-  credentials: 'include', // Include cookies in requests
-  headers: {
-    'Content-Type': 'application/json',
-  },
+    credentials: 'include', // Include cookies in requests
+    headers: {
+        'Content-Type': 'application/json',
+    },
 };
